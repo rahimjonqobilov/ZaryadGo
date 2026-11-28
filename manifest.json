@@ -1,0 +1,62 @@
+{
+  "id": "/",
+  "name": "ZaryadGo — aqlli EV zaryadlash",
+  "short_name": "ZaryadGo",
+  "description": "Toshkent bo'ylab EV zaryadlash stansiyalari: xarita, narxlar, navbat va AHP–TOPSIS asosidagi aqlli tavsiya.",
+  "lang": "uz",
+  "dir": "ltr",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0f0d",
+  "theme_color": "#0a0f0d",
+  "categories": [
+    "navigation",
+    "utilities",
+    "travel"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Aqlli tavsiya",
+      "short_name": "Tavsiya",
+      "url": "./?action=smart&source=app",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Xarita",
+      "short_name": "Xarita",
+      "url": "./?view=map&source=app",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
