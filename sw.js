@@ -1,6 +1,6 @@
 // ZaryadGo service worker — ilovani oflayn ishlatish uchun kesh.
 // Yangi versiya chiqarilganda VERSION ni o'zgartiring.
-const VERSION='zaryadgo-v1';
+const VERSION='zaryadgo-v3';
 const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 const TILES='zaryadgo-tiles',MAX_TILES=400;
 const CDN=['cdnjs.cloudflare.com','fonts.googleapis.com','fonts.gstatic.com'];

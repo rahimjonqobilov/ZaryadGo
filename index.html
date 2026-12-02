@@ -291,6 +291,7 @@ if(window.TG_BOOT.inTG)document.documentElement.classList.add('in-tg');
   .sens h4{font-size:17px;margin-bottom:4px}
   .sens .note{font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:12px}
   .sm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .sm-tab[data-k="QE"].on{background:rgba(255,138,31,.14);color:var(--sun);border-color:rgba(255,138,31,.45)}
   .sm-tab{font:700 12px 'Manrope',sans-serif;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:7px 12px;cursor:pointer}
   .sm-tab.on{background:rgba(189,246,60,.13);color:var(--lime);border-color:rgba(189,246,60,.4)}
   .sens-chart{position:relative;touch-action:pan-y}
@@ -316,6 +317,30 @@ if(window.TG_BOOT.inTG)document.documentElement.classList.add('in-tg');
   .sens-tbl td small{color:var(--muted);font-size:11.5px}
   .sens-sum{font-size:12.5px;line-height:1.5;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-top:12px}
 
+  /* ---- Quyosh stansiyalari ---- */
+  :root{--sun:#ff8a1f}
+  .mk.sun{background:var(--sun);width:42px;height:42px;box-shadow:0 0 0 5px rgba(255,138,31,.25),0 6px 14px rgba(0,0,0,.5)}
+  .mk.sun svg{width:20px;height:20px}
+  .mk.sun.lab{background:#0e1614;border:3px solid var(--sun);width:36px;height:36px}
+  .mk.sun.lab svg{width:17px;height:17px}
+  .mk.sun.lab svg *{stroke:var(--sun)}.mk.sun.lab svg circle{fill:var(--sun)}
+  .s-lab{background:rgba(45,212,191,.13);color:var(--teal)}
+  .card.lab{border-style:dashed}
+  .lab-note{font-size:12.5px;line-height:1.45;color:var(--amber);background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);border-radius:11px;padding:10px 12px;margin-bottom:14px}
+  .mk.sun.approx{outline:2px dashed rgba(255,138,31,.9);outline-offset:4px}
+  .sunbadge{font:800 10.5px 'Manrope',sans-serif;background:rgba(255,138,31,.16);color:var(--sun);border:1px solid rgba(255,138,31,.45);border-radius:6px;padding:2px 6px;white-space:nowrap}
+  .chip.chip-sun.on{background:rgba(255,138,31,.14);color:var(--sun);border-color:rgba(255,138,31,.45)}
+  .sun-toggle{display:flex;align-items:flex-start;gap:11px;background:rgba(255,138,31,.07);border:1px solid rgba(255,138,31,.35);border-radius:12px;padding:11px 12px;margin:2px 0 14px;cursor:pointer}
+  .sun-toggle input{position:absolute;opacity:0;pointer-events:none}
+  .st-box{width:38px;height:22px;border-radius:20px;background:var(--line);position:relative;flex-shrink:0;transition:.2s;margin-top:1px}
+  .st-box::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:.2s}
+  .sun-toggle input:checked+.st-box{background:var(--sun)}
+  .sun-toggle input:checked+.st-box::after{left:19px;background:#0a0f0d}
+  .sun-toggle input:focus-visible+.st-box{outline:2px solid var(--sun);outline-offset:2px}
+  .st-txt{display:flex;flex-direction:column;gap:3px;font-size:13px}
+  .st-txt small{font-size:11.5px;color:var(--muted);line-height:1.4}
+  .pair.qe span:last-child{color:var(--sun);font-weight:700}
+
   /* ---- Ilova (PWA) va Telegram ---- */
   .app-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .app-link{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:10px;
@@ -330,6 +355,17 @@ if(window.TG_BOOT.inTG)document.documentElement.classList.add('in-tg');
   .inst-box p{font-size:12.5px;color:var(--muted);line-height:1.5;margin:2px 0}
   .inst-box.me{border-color:rgba(189,246,60,.45)}
   html.in-tg body{background:var(--bg)}
+
+  /* ---- Ma'lumot manbalari ---- */
+  .src-line{display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:none;border:none;padding:2px 0;cursor:pointer;
+    color:var(--muted);font:600 12px 'Manrope',sans-serif;text-decoration:underline dotted;text-underline-offset:3px}
+  .src-line:hover{color:var(--teal)}.src-line svg{width:14px;height:14px;flex-shrink:0}
+  .src-list{display:grid;gap:10px;margin:4px 0 14px}
+  .src-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .src-item b{display:block;font-size:13.5px;margin-bottom:3px}
+  .src-item p{font-size:12px;color:var(--muted);line-height:1.45;margin:0}
+  .src-item a{color:var(--teal);font-size:12px;font-weight:700}
+  .src-warn{font-size:12px;color:var(--amber);line-height:1.45;margin-bottom:14px}
 
   /* ---- Til tanlash ---- */
   .lang{position:relative;flex-shrink:0}
@@ -400,7 +436,7 @@ if(window.TG_BOOT.inTG)document.documentElement.classList.add('in-tg');
       <button data-view="owner" title="Stansiya egasi" aria-label="Stansiya egasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg><span>Stansiya egasi</span></button>
     </div>
     <div class="spacer"></div>
-    <div class="pill" id="srcWrap" title="Stansiyalar manbai: 2GIS, 2026-yil oktabr"><span class="pulse"></span> <span id="srcPill">Toshkent · 2GIS</span></div>
+    <div class="pill" id="srcWrap" title="Ma'lumot manbalari" style="cursor:pointer"><span class="pulse"></span> <span id="srcPill">Toshkent</span></div>
     <div class="pill" id="walletPill" style="cursor:pointer;display:none"><span style="color:var(--lime);font-weight:800">⚡</span> <b id="walletBal" style="color:var(--txt)">50 000</b> <span class="cur">so'm</span></div>
     <div class="lang" id="langBox" data-noi18n>
       <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Til / Язык / Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg><span id="langCur">UZ</span></button>
@@ -425,7 +461,7 @@ if(window.TG_BOOT.inTG)document.documentElement.classList.add('in-tg');
   <div class="view active" id="driverView">
     <aside class="sidebar">
       <div class="side-head"><h2>Toshkent bo'ylab stansiyalar</h2><p id="countTxt">Yuklanmoqda…</p>
-        <p style="font-size:12px;color:var(--teal);margin-top:6px;line-height:1.4">⚡ Joylashuv va operatorlar — 2GIS (2026-yil oktabr). Narxlar: 1900–2850 so'm/kWh.</p>
+        <button class="src-line" id="srcLine" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Ma'lumotlar: ochiq manbalar, 2026-yil oktabr</span></button>
         <button class="btn btn-primary" id="smartBtn" style="width:100%;margin-top:12px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>Aqlli tavsiya (AHP–TOPSIS)</button>
         <div class="app-links">
           <button class="app-link inst" id="installBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3M10 18h4"/></svg><span>Ilovani o'rnatish</span></button>
@@ -442,6 +478,7 @@ if(window.TG_BOOT.inTG)document.documentElement.classList.add('in-tg');
         <div class="chip" data-f="fast">Tezkor (DC)</div>
         <div class="chip" data-f="gbt">GB/T</div>
         <div class="chip" data-f="ccs">CCS2</div>
+        <div class="chip chip-sun" data-f="solar">☀ Quyosh</div>
         <div class="chip" data-f="fav">★ Sevimli</div>
         <div class="chip" data-f="rank" id="rankChip" style="display:none">⚡ Tavsiya TOP-5</div>
       </div>
@@ -493,7 +530,7 @@ if(window.TG_BOOT.inTG)document.documentElement.classList.add('in-tg');
 // Kod matnlarni o'zbekcha chiqaradi; quyidagi qatlam ularni tanlangan tilga o'giradi.
 // Yangi matn qo'shilsa, EX lug'atiga tarjimasini kiritish kifoya (tarjimasi yo'q matn o'zbekcha qoladi).
 const I18N=(()=>{
-  const EX={"Ilovani o'rnatish": ["Установить приложение", "Install the app"], "Telegram'da ochish": ["Открыть в Telegram", "Open in Telegram"], "Ilovani telefonga o'rnatish": ["Установка приложения на телефон", "Install the app on your phone"], "O'rnatilgach ZaryadGo bosh ekrandan alohida ilova kabi ochiladi. Internet bo'lmasa ham stansiyalar ro'yxati va oxirgi ko'rilgan xarita ishlaydi.": ["После установки ZaryadGo открывается с главного экрана как отдельное приложение. Список станций и последняя просмотренная карта работают даже без интернета.", "Once installed, ZaryadGo opens from the home screen like a separate app. The station list and the last viewed map work even without internet."], "iPhone / iPad (Safari)": ["iPhone / iPad (Safari)", "iPhone / iPad (Safari)"], "1. Pastdagi «Ulashish» tugmasini bosing (kvadrat ichida yuqoriga strelka).": ["1. Нажмите кнопку «Поделиться» внизу (квадрат со стрелкой вверх).", "1. Tap the Share button at the bottom (a square with an up arrow)."], "2. «Bosh ekranga» (На экран «Домой» / Add to Home Screen) bandini tanlang.": ["2. Выберите «На экран „Домой“».", "2. Choose “Add to Home Screen”."], "3. «Qo'shish» tugmasini bosing.": ["3. Нажмите «Добавить».", "3. Tap “Add”."], "Android (Chrome)": ["Android (Chrome)", "Android (Chrome)"], "1. Yuqori o'ngdagi ⋮ menyusini oching.": ["1. Откройте меню ⋮ в правом верхнем углу.", "1. Open the ⋮ menu in the top-right corner."], "2. «Ilovani o'rnatish» yoki «Bosh ekranga qo'shish» bandini tanlang.": ["2. Выберите «Установить приложение» или «Добавить на главный экран».", "2. Choose “Install app” or “Add to Home screen”."], "Kompyuter (Chrome, Edge)": ["Компьютер (Chrome, Edge)", "Computer (Chrome, Edge)"], "Manzil qatorining o'ng tomonidagi o'rnatish belgisini bosing.": ["Нажмите значок установки справа в адресной строке.", "Click the install icon on the right of the address bar."], "Tushunarli": ["Понятно", "Got it"], "Ilova o'rnatildi!": ["Приложение установлено!", "App installed!"], "Telegram ichida fayl yuklanmasa, saytni brauzerda oching.": ["Если файл не скачивается в Telegram, откройте сайт в браузере.", "If the file doesn't download in Telegram, open the site in a browser."], "Haydovchi": ["Водитель", "Driver"], "Stansiya egasi": ["Владелец станции", "Station owner"], "Stansiyalar manbai: 2GIS, 2026-yil oktabr": ["Источник данных о станциях: 2GIS, октябрь 2026 г.", "Station data source: 2GIS, October 2026"], "Toshkent · 2GIS": ["Ташкент · 2GIS", "Tashkent · 2GIS"], "Kirish": ["Войти", "Sign in"], "Zaryadlanmoqda": ["Идёт зарядка", "Charging"], "Toshkent bo'ylab stansiyalar": ["Станции по Ташкенту", "Stations across Tashkent"], "Yuklanmoqda…": ["Загрузка…", "Loading…"], "⚡ Joylashuv va operatorlar — 2GIS (2026-yil oktabr). Narxlar: 1900–2850 so'm/kWh.": ["⚡ Расположение и операторы — 2GIS (октябрь 2026 г.). Цены: 1900–2850 сум/кВт·ч.", "⚡ Locations and operators — 2GIS (October 2026). Prices: 1,900–2,850 UZS/kWh."], "Aqlli tavsiya (AHP–TOPSIS)": ["Умная рекомендация (AHP–TOPSIS)", "Smart recommendation (AHP–TOPSIS)"], "Telegram bot:": ["Telegram-бот:", "Telegram bot:"], "Manzil yoki nom bo'yicha qidirish…": ["Поиск по адресу или названию…", "Search by address or name…"], "Barchasi": ["Все", "All"], "Navbat kam": ["Короткая очередь", "Short queue"], "Navbat bor": ["Есть очередь", "Queue"], "Ishlamayapti": ["Не работает", "Out of service"], "Tezkor (DC)": ["Быстрые (DC)", "Fast (DC)"], "★ Sevimli": ["★ Избранное", "★ Favourites"], "⚡ Tavsiya TOP-5": ["⚡ Рекомендация ТОП-5", "⚡ Top 5 picks"], "Saralash:": ["Сортировка:", "Sort by:"], "Masofa bo'yicha": ["По расстоянию", "Distance"], "Narx bo'yicha": ["По цене", "Price"], "Quvvat bo'yicha": ["По мощности", "Power"], "Kutish vaqti bo'yicha": ["По времени ожидания", "Waiting time"], "Xarita": ["Карта", "Map"], "Ro'yxat": ["Список", "List"], "Yopish": ["Закрыть", "Close"], "kW": ["кВт", "kW"], "km": ["км", "km"], "so'm": ["сум", "UZS"], "daq": ["мин", "min"], "kWh": ["кВт·ч", "kWh"], "M/M/c navbat modeli bo'yicha": ["По модели очереди M/M/c", "Based on the M/M/c queueing model"], "Portlar:": ["Порты:", "Ports:"], "Ba'zi qiymatlar taxminiy": ["Некоторые значения приблизительные", "Some values are estimates"], "Batafsil": ["Подробнее", "Details"], "Sevimlilarga qo'shish": ["Добавить в избранное", "Add to favourites"], "Hech narsa topilmadi": ["Ничего не найдено", "Nothing found"], "Mening joylashuvim (suring)": ["Моё местоположение (перетащите)", "My location (drag to move)"], "kW quvvat": ["кВт мощность", "kW power"], "km uzoqlikda": ["км до станции", "km away"], "daq kutish": ["мин ожидания", "min wait"], "Navbat (M/M/c modeli)": ["Очередь (модель M/M/c)", "Queue (M/M/c model)"], "Konnektor": ["Разъём", "Connector"], "Narx": ["Цена", "Price"], "Portlar": ["Порты", "Ports"], "Energiya manbai": ["Источник энергии", "Energy source"], "Manba": ["Источник", "Source"], "Taxminiy qiymatlar": ["Приблизительные значения", "Estimated values"], "quvvat": ["мощность", "power"], "narx": ["цена", "price"], "ulagich": ["разъём", "connector"], "portlar soni": ["число портов", "number of ports"], "⚠ Tig'iz vaqt": ["⚠ Час пик", "⚠ Peak hours"], "Zaryadlash (simulyatsiya)": ["Зарядка (симуляция)", "Charge (simulation)"], "Band qilish": ["Забронировать", "Book"], "Yo'nalishni ochish (navigatsiya)": ["Проложить маршрут (навигация)", "Open directions (navigation)"], "Sharhlar": ["Отзывы", "Reviews"], "+ Sharh qoldirish": ["+ Оставить отзыв", "+ Add a review"], "Quyosh + Tarmoq": ["Солнце + сеть", "Solar + grid"], "Elektr tarmog'i": ["Электросеть", "Power grid"], "Hisobga kirish": ["Вход в аккаунт", "Sign in"], "Zaryadlash va band qilish uchun kiring": ["Войдите, чтобы заряжаться и бронировать", "Sign in to charge and book"], "Ism": ["Имя", "Name"], "Ismingiz": ["Ваше имя", "Your name"], "Telefon raqami": ["Номер телефона", "Phone number"], "Avtomobil modeli": ["Модель автомобиля", "Car model"], "Boshqa": ["Другая", "Other"], "Mehmon": ["Гость", "Guest"], "Port band qilish": ["Бронирование порта", "Book a port"], "Vaqtni tanlang": ["Выберите время", "Choose a time"], "Hozir": ["Сейчас", "Now"], "30 daqiqadan so'ng": ["Через 30 минут", "In 30 minutes"], "1 soatdan so'ng": ["Через 1 час", "In 1 hour"], "2 soatdan so'ng": ["Через 2 часа", "In 2 hours"], "Bugun 18:00": ["Сегодня в 18:00", "Today at 18:00"], "Taxminiy davomiylik": ["Примерная длительность", "Estimated duration"], "30 daqiqa": ["30 минут", "30 minutes"], "45 daqiqa": ["45 минут", "45 minutes"], "1 soat": ["1 час", "1 hour"], "Tasdiqlash": ["Подтвердить", "Confirm"], "Sharh qoldirish": ["Оставить отзыв", "Leave a review"], "Bahoyingiz": ["Ваша оценка", "Your rating"], "Fikringiz": ["Ваш отзыв", "Your comment"], "Tajribangiz haqida yozing…": ["Расскажите о своём опыте…", "Tell us about your experience…"], "Yuborish": ["Отправить", "Submit"], "Yaxshi stansiya.": ["Хорошая станция.", "Good station."], "Sharhingiz uchun rahmat!": ["Спасибо за отзыв!", "Thanks for your review!"], "Zaryadlash": ["Зарядка", "Charging"], "Joriy zaryad:": ["Текущий заряд:", "Current charge:"], "Qaysi darajagacha?": ["До какого уровня?", "Charge up to"], "80% (tavsiya etiladi)": ["80% (рекомендуется)", "80% (recommended)"], "To'lov usuli": ["Способ оплаты", "Payment method"], "Karta": ["Карта", "Card"], "Hamyon": ["Кошелёк", "Wallet"], "Zaryadlashni boshlash": ["Начать зарядку", "Start charging"], "Zaryadlanmoqda…": ["Идёт зарядка…", "Charging…"], "vaqt": ["время", "time"], "Zaryadlashni to'xtatish": ["Остановить зарядку", "Stop charging"], "Zaryadlash yakunlandi": ["Зарядка завершена", "Charging complete"], "Yakuniy zaryad": ["Итоговый заряд", "Final charge"], "Berilgan energiya": ["Отпущено энергии", "Energy delivered"], "Davomiylik": ["Длительность", "Duration"], "Tejalgan CO₂": ["Сэкономлено CO₂", "CO₂ saved"], "Jami to'lov": ["Итого к оплате", "Total"], "Yopish va to'lash": ["Закрыть и оплатить", "Close and pay"], "Hamyonda mablag' yetarli emas — to'ldiring": ["В кошельке недостаточно средств — пополните", "Not enough funds in the wallet — please top up"], "Boshqaruv paneli": ["Панель управления", "Dashboard"], "· namunaviy (demo) rejim": ["· демонстрационный режим", "· demo mode"], "Xush kelibsiz,": ["Добро пожаловать,", "Welcome,"], "— sizda": ["— активных станций:", "— active stations:"], "ta faol stansiya bor": ["", ""], "Yangi stansiya": ["Новая станция", "New station"], "Mening stansiyalarim": ["Мои станции", "My stations"], "Holat, narx (so'm/kWh) va bugungi daromad": ["Статус, цена (сум/кВт·ч) и доход за сегодня", "Status, price (UZS/kWh) and today's revenue"], "Haftalik daromad": ["Доход за неделю", "Weekly revenue"], "So'nggi 7 kun · ming so'm": ["Последние 7 дней · тыс. сум", "Last 7 days · thousand UZS"], "Stansiyalar": ["Станции", "Stations"], "Bugungi daromad (so'm)": ["Доход за сегодня (сум)", "Today's revenue (UZS)"], "Bugungi sessiyalar": ["Сессии за сегодня", "Sessions today"], "bugun": ["сегодня", "today"], "Du": ["Пн", "Mon"], "Se": ["Вт", "Tue"], "Cho": ["Ср", "Wed"], "Pa": ["Чт", "Thu"], "Ju": ["Пт", "Fri"], "Sha": ["Сб", "Sat"], "Ya": ["Вс", "Sun"], "Yangi stansiya qo'shish": ["Добавить новую станцию", "Add a new station"], "Tarmoqqa yangi zaryadlash nuqtasi": ["Новая точка зарядки в сети", "A new charging point in the network"], "Nomi": ["Название", "Name"], "masalan, Yangi Hayot Plaza": ["например, Yangi Hayot Plaza", "e.g. Yangi Hayot Plaza"], "Manzil": ["Адрес", "Address"], "Tuman, ko'cha": ["Район, улица", "District, street"], "Quvvat (kW)": ["Мощность (кВт)", "Power (kW)"], "Narx (so'm/kWh)": ["Цена (сум/кВт·ч)", "Price (UZS/kWh)"], "Portlar soni": ["Число портов", "Number of ports"], "Qo'shish": ["Добавить", "Add"], "Mening tarmog'im": ["Моя сеть", "My network"], "Toshkent": ["Ташкент", "Tashkent"], "Yangi": ["Новая", "New"], "Hamyonni to'ldirish": ["Пополнить кошелёк", "Top up wallet"], "Joriy balans:": ["Текущий баланс:", "Current balance:"], "Summa": ["Сумма", "Amount"], "To'lov tizimi": ["Платёжная система", "Payment system"], "Eslatma: bu demo oqim. Haqiqiy Click/Payme uchun merchant kalitlari va server callback (webhook) kerak.": ["Примечание: это демонстрационный сценарий. Для настоящих Click/Payme нужны ключи мерчанта и серверный callback (webhook).", "Note: this is a demo flow. Real Click/Payme payments need merchant keys and a server callback (webhook)."], "To'ldirish": ["Пополнить", "Top up"], "Energiya ta'minoti va tarmoq": ["Энергоснабжение и сеть", "Energy supply and grid"], "Stansiyalaringizning elektr manbai va tarmoq holati": ["Источник питания ваших станций и состояние сети", "Power source of your stations and grid status"], "Tarmoq yuklamasi": ["Нагрузка на сеть", "Grid load"], "Qayta tiklanuvchi": ["Возобновляемая", "Renewable"], "Bugun berilgan": ["Отпущено сегодня", "Delivered today"], "kWh energiya": ["кВт·ч энергии", "kWh of energy"], "Tig'iz vaqt rejimi": ["Режим часа пик", "Peak-hours mode"], "Tezkor stansiyalar 60 kW gacha cheklangan (tarmoqni himoya qilish)": ["Быстрые станции ограничены до 60 кВт (защита сети)", "Fast stations limited to 60 kW (grid protection)"], "Tarmoq barqaror — to'liq quvvat": ["Сеть стабильна — полная мощность", "Grid stable — full power"], "Tig'iz vaqt: tezkor stansiyalar cheklandi": ["Час пик: быстрые станции ограничены", "Peak hours: fast stations limited"], "Tig'iz vaqt rejimi o'chirildi": ["Режим часа пик выключен", "Peak-hours mode turned off"], "Aqlli tavsiya": ["Умная рекомендация", "Smart recommendation"], "AHP og'irliklari + TOPSIS reytingi · 4 mezon: SM, KV, ZV, N": ["Веса AHP + рейтинг TOPSIS · 4 критерия: SM, KV, ZV, N", "AHP weights + TOPSIS ranking · 4 criteria: SM, KV, ZV, N"], "Elektromobil": ["Электромобиль", "Electric vehicle"], "Maks. DC quvvat, kW": ["Макс. мощность DC, кВт", "Max DC power, kW"], "Maqsad": ["Цель", "Target"], "Mezonlarni juftma-juft taqqoslash (Saaty shkalasi)": ["Попарное сравнение критериев (шкала Саати)", "Pairwise comparison of criteria (Saaty scale)"], "Safar masofasi": ["Расстояние поездки", "Trip distance"], "Kutish vaqti": ["Время ожидания", "Waiting time"], "Zaryadlash vaqti": ["Время зарядки", "Charging time"], "Teng": ["Равны", "Equal"], "— izchil emas, qayta baholang": ["— оценки несогласованны, пересмотрите", "— inconsistent, please revise"], "Hisoblash": ["Рассчитать", "Calculate"], "IK > 0,1 — baholarni qayta ko'rib chiqing": ["ОС > 0,1 — пересмотрите оценки", "CR > 0.1 — please revise the judgements"], "Eng mos stansiyalar": ["Наиболее подходящие станции", "Best-matching stations"], "— ideal yechimga yaqinlik koeffitsienti. Masofa yo'l egriligi koeffitsienti 1,3 bilan, kutish vaqti M/M/c modeli, zaryadlash vaqti (1.3) formula (η = 0,92) bo'yicha hisoblangan.": ["— коэффициент близости к идеальному решению. Расстояние рассчитано с коэффициентом извилистости дороги 1,3, время ожидания — по модели M/M/c, время зарядки — по формуле (1.3) (η = 0,92).", "— closeness coefficient to the ideal solution. Distance uses a road-detour factor of 1.3, waiting time the M/M/c model, charging time formula (1.3) (η = 0.92)."], "Xaritada ko'rsatish": ["Показать на карте", "Show on map"], "Sezgirlik tahlili": ["Анализ чувствительности", "Sensitivity analysis"], "Aqlli tavsiya · TOP-5": ["Умная рекомендация · ТОП-5", "Smart recommendation · Top 5"], "Tozalash ×": ["Сбросить ×", "Clear ×"], "Joylashuv o'zgardi — tavsiyani qayta hisoblang": ["Местоположение изменилось — пересчитайте рекомендацию", "Location changed — recalculate the recommendation"], "Tanlangan mezon vazni 0 dan 1 gacha o'zgartiriladi, qolgan vaznlar o'zaro nisbatini saqlagan holda qayta me'yorlanadi. Grafikda joriy TOP-5 stansiyaning C": ["Вес выбранного критерия изменяется от 0 до 1, остальные веса перенормируются с сохранением их соотношения. На графике показано значение C", "The weight of the selected criterion varies from 0 to 1 while the other weights are renormalised, keeping their ratios. The chart shows C"], "qiymati ko'rsatilgan.": ["для текущих ТОП-5 станций.", "for the current top 5 stations."], "Mezon": ["Критерий", "Criterion"], "Joriy vazn": ["Текущий вес", "Current weight"], "Yetakchi o'zgarmaydigan oraliq": ["Интервал, в котором лидер не меняется", "Range in which the leader holds"], "Chegaradan keyingi yetakchi": ["Лидер за границей интервала", "Leader beyond the range"], "Joriy yetakchi:": ["Текущий лидер:", "Current leader:"], "⬇ Sezgirlik tahlili jadvali (CSV)": ["⬇ Таблица анализа чувствительности (CSV)", "⬇ Sensitivity analysis table (CSV)"], "ZaryadGo — AHP–TOPSIS reytingi": ["ZaryadGo — рейтинг AHP–TOPSIS", "ZaryadGo — AHP–TOPSIS ranking"], "ZaryadGo — sezgirlik tahlili (TOPSIS C_i ning mezon vazniga bog'liqligi)": ["ZaryadGo — анализ чувствительности (зависимость C_i TOPSIS от веса критерия)", "ZaryadGo — sensitivity analysis (TOPSIS C_i versus criterion weight)"], "Sana": ["Дата", "Date"], "Batareya sig'imi, kWh": ["Ёмкость батареи, кВт·ч", "Battery capacity, kWh"], "Joriy zaryad, %": ["Текущий заряд, %", "Current charge, %"], "Maqsad, %": ["Цель, %", "Target, %"], "Joylashuv (kenglik, uzunlik)": ["Местоположение (широта, долгота)", "Location (latitude, longitude)"], "Mezon vaznlari (AHP)": ["Веса критериев (AHP)", "Criteria weights (AHP)"], "IK": ["ОС", "CR"], "O'rin": ["Место", "Rank"], "Stansiya": ["Станция", "Station"], "Operator": ["Оператор", "Operator"], "Tuman": ["Район", "District"], "Quvvat, kW": ["Мощность, кВт", "Power, kW"], "SM, km": ["SM, км", "SM, km"], "KV, daq": ["KV, мин", "KV, min"], "ZV, daq": ["ZV, мин", "ZV, min"], "N, so'm": ["N, сум", "N, UZS"], "Yetakchi (1-o'rin) o'zgarmaydigan vazn oralig'i": ["Интервал веса, в котором лидер (1-е место) не меняется", "Weight range in which the leader (1st place) holds"], "Quyi chegara": ["Нижняя граница", "Lower bound"], "Yuqori chegara": ["Верхняя граница", "Upper bound"], "Quyi chegaradan keyingi yetakchi": ["Лидер ниже нижней границы", "Leader below the lower bound"], "Yuqori chegaradan keyingi yetakchi": ["Лидер выше верхней границы", "Leader above the upper bound"], "Yetakchi": ["Лидер", "Leader"]};
+  const EX={"Ma'lumot manbalari": ["Источники данных", "Data sources"], "Ma'lumotlar: ochiq manbalar, 2026-yil oktabr": ["Данные: открытые источники, октябрь 2026 г.", "Data: open sources, October 2026"], "Platformadagi ma'lumotlar qayerdan olingani": ["Откуда взяты данные платформы", "Where the platform's data comes from"], "Stansiyalar joylashuvi, operatorlari va narxlari": ["Расположение, операторы и цены станций", "Station locations, operators and prices"], "Yangi Toshkent quyosh stansiyasi": ["Солнечная станция в Новом Ташкенте", "New Tashkent solar station"], "Koordinata va holat — Yashil Energiya xaritasi; quyosh stansiyasi quvvati — Yashil Energiya yangiligi (2025-yil may)": ["Координаты и статус — карта Yashil Energiya; мощность солнечной станции — новость Yashil Energiya (май 2025 г.)", "Coordinates and status — Yashil Energiya map; solar plant capacity — Yashil Energiya news (May 2025)"], "QTEM instituti quyosh zaryadlash tizimi": ["Солнечная зарядная система института ВИЭ", "RES Institute solar charging system"], "Tizim ko'rsatkichlari — institut ma'lumotlari va UzNews (2022-yil sentyabr)": ["Параметры системы — данные института и UzNews (сентябрь 2022 г.)", "System specifications — institute data and UzNews (September 2022)"], "Hisoblangan qiymatlar": ["Расчётные значения", "Calculated values"], "Kutish vaqti — M/M/c navbat modeli; zaryadlash vaqti va narxi — dissertatsiyadagi (1.3) formula; masofa — yo'l egriligi koeffitsienti 1,3. Bular model natijasi, real vaqt ma'lumoti emas.": ["Время ожидания — модель очереди M/M/c; время и стоимость зарядки — формула (1.3) диссертации; расстояние — коэффициент извилистости дороги 1,3. Это результаты модели, а не данные в реальном времени.", "Waiting time — M/M/c queueing model; charging time and cost — formula (1.3) of the dissertation; distance — road-detour factor 1.3. These are model results, not real-time data."], "Narx, holat va navbat haqiqiy holatdan farq qilishi mumkin. Stansiyaga borishdan oldin operator ilovasida tekshiring.": ["Цена, статус и очередь могут отличаться от фактических. Перед поездкой проверьте в приложении оператора.", "Price, status and queue may differ from reality. Check the operator's app before you go."], "Toshkent": ["Ташкент", "Tashkent"], "QTEM instituti — quyosh zaryadlash tizimi": ["Институт ВИЭ — солнечная зарядная система", "RES Institute — solar charging system"], "Qayta tiklanuvchi energiya manbalari milliy ilmiy-tadqiqot instituti": ["Национальный научно-исследовательский институт возобновляемых источников энергии", "National Research Institute of Renewable Energy Sources"], "Badamzor yo'li 1-tor ko'chasi, 2B, Yunusobod tumani": ["1-й проезд Бадамзар Йули, 2Б, Юнусабадский район", "Badamzor yo'li 1st passage, 2B, Yunusobod district"], "Ilmiy namuna": ["Научный образец", "Research prototype"], "Faqat institut ichki foydalanishi uchun": ["Только для внутреннего использования института", "Institute internal use only"], "Ilmiy namuna — faqat institut ichki foydalanishi uchun. Haydovchilar uchun ochiq emas va Aqlli tavsiyaga kiritilmaydi.": ["Научный образец — только для внутреннего использования института. Не открыт для водителей и не участвует в умной рекомендации.", "Research prototype — for the institute's internal use only. Not open to drivers and not included in the smart recommendation."], "kW quyosh panellari": ["кВт солнечные панели", "kW solar panels"], "kW inverter": ["кВт инвертор", "kW inverter"], "kWh akkumulyator": ["кВт·ч аккумулятор", "kWh battery"], "Tashkilot": ["Организация", "Organisation"], "☀ Quyosh + litiy-ion akkumulyator": ["☀ Солнце + литий-ионный аккумулятор", "☀ Solar + lithium-ion battery"], "Yillik ishlab chiqarish": ["Годовая выработка", "Annual generation"], "Yiliga zaryadlash imkoniyati": ["Зарядок в год", "Charges per year"], "Ishga tushirilgan": ["Введена в эксплуатацию", "Commissioned"], "Masofa": ["Расстояние", "Distance"], "UzNews, 2022-yil sentyabr": ["UzNews, сентябрь 2022 г.", "UzNews, September 2022"], "2GIS": ["2GIS", "2GIS"], "Joylashuv manbai": ["Источник координат", "Location source"], "Yashil Energiya xaritasi": ["Карта Yashil Energiya", "Yashil Energiya map"], "Maks. masofa (yo'l bo'yicha), km": ["Макс. расстояние (по дороге), км", "Max distance (by road), km"], "Bu masofada stansiya kam — maksimal masofani oshiring": ["В этом радиусе мало станций — увеличьте максимальное расстояние", "Too few stations within this distance — increase the maximum distance"], "Maks. masofa, km": ["Макс. расстояние, км", "Max distance, km"], "boshqa stansiyalar medianasi": ["медиана по другим станциям", "median of other stations"], "☀ Quyosh": ["☀ Солнечные", "☀ Solar"], "☀ Quyosh + tarmoq": ["☀ Солнце + сеть", "☀ Solar + grid"], "Quyosh elektr stansiyasi": ["Солнечная электростанция", "Solar power plant"], "Quyosh ulushi (QE)": ["Доля солнечной энергии (QE)", "Solar share (QE)"], "Quyosh ulushi": ["Доля солнечной энергии", "Solar share"], "Joylashuv": ["Расположение", "Location"], "Taxminiy — aniq manzil tekshirilmoqda": ["Приблизительно — точный адрес уточняется", "Approximate — exact address being verified"], "yashil-energiya.uz, 2025-yil may": ["yashil-energiya.uz, май 2025 г.", "yashil-energiya.uz, May 2025"], "Joylashuv taxminiy — xaritada Yangi Toshkent ochiladi": ["Расположение приблизительное — на карте откроется Новый Ташкент", "Approximate location — the map will open New Tashkent"], "Ma'lumot yo'q": ["Нет данных", "No data"], "Yangi Toshkent": ["Новый Ташкент", "New Tashkent"], "☀ Quyosh stansiyalariga ustuvorlik": ["☀ Приоритет солнечным станциям", "☀ Prioritise solar stations"], "5-mezon QE — stansiyadagi quyosh quvvati ulushi. O'chirilsa, dissertatsiyadagi asl 4 mezonli model ishlaydi.": ["5-й критерий QE — доля солнечной мощности на станции. Если выключить, работает исходная 4-критериальная модель диссертации.", "Criterion 5, QE — the station's share of solar power. Turn it off to use the original 4-criterion model from the dissertation."], "AHP og'irliklari + TOPSIS reytingi · 5 mezon: SM, KV, ZV, N, QE": ["Веса AHP + рейтинг TOPSIS · 5 критериев: SM, KV, ZV, N, QE", "AHP weights + TOPSIS ranking · 5 criteria: SM, KV, ZV, N, QE"], "QE, %": ["QE, %", "QE, %"], "joylashuv": ["расположение", "location"], "navbat ko'rsatkichlari": ["параметры очереди", "queue parameters"], "Ilovani o'rnatish": ["Установить приложение", "Install the app"], "Telegram'da ochish": ["Открыть в Telegram", "Open in Telegram"], "Ilovani telefonga o'rnatish": ["Установка приложения на телефон", "Install the app on your phone"], "O'rnatilgach ZaryadGo bosh ekrandan alohida ilova kabi ochiladi. Internet bo'lmasa ham stansiyalar ro'yxati va oxirgi ko'rilgan xarita ishlaydi.": ["После установки ZaryadGo открывается с главного экрана как отдельное приложение. Список станций и последняя просмотренная карта работают даже без интернета.", "Once installed, ZaryadGo opens from the home screen like a separate app. The station list and the last viewed map work even without internet."], "iPhone / iPad (Safari)": ["iPhone / iPad (Safari)", "iPhone / iPad (Safari)"], "1. Pastdagi «Ulashish» tugmasini bosing (kvadrat ichida yuqoriga strelka).": ["1. Нажмите кнопку «Поделиться» внизу (квадрат со стрелкой вверх).", "1. Tap the Share button at the bottom (a square with an up arrow)."], "2. «Bosh ekranga» (На экран «Домой» / Add to Home Screen) bandini tanlang.": ["2. Выберите «На экран „Домой“».", "2. Choose “Add to Home Screen”."], "3. «Qo'shish» tugmasini bosing.": ["3. Нажмите «Добавить».", "3. Tap “Add”."], "Android (Chrome)": ["Android (Chrome)", "Android (Chrome)"], "1. Yuqori o'ngdagi ⋮ menyusini oching.": ["1. Откройте меню ⋮ в правом верхнем углу.", "1. Open the ⋮ menu in the top-right corner."], "2. «Ilovani o'rnatish» yoki «Bosh ekranga qo'shish» bandini tanlang.": ["2. Выберите «Установить приложение» или «Добавить на главный экран».", "2. Choose “Install app” or “Add to Home screen”."], "Kompyuter (Chrome, Edge)": ["Компьютер (Chrome, Edge)", "Computer (Chrome, Edge)"], "Manzil qatorining o'ng tomonidagi o'rnatish belgisini bosing.": ["Нажмите значок установки справа в адресной строке.", "Click the install icon on the right of the address bar."], "Tushunarli": ["Понятно", "Got it"], "Ilova o'rnatildi!": ["Приложение установлено!", "App installed!"], "Telegram ichida fayl yuklanmasa, saytni brauzerda oching.": ["Если файл не скачивается в Telegram, откройте сайт в браузере.", "If the file doesn't download in Telegram, open the site in a browser."], "Haydovchi": ["Водитель", "Driver"], "Stansiya egasi": ["Владелец станции", "Station owner"], "Stansiyalar manbai: 2GIS, 2026-yil oktabr": ["Источник данных о станциях: 2GIS, октябрь 2026 г.", "Station data source: 2GIS, October 2026"], "Toshkent · 2GIS": ["Ташкент · 2GIS", "Tashkent · 2GIS"], "Kirish": ["Войти", "Sign in"], "Zaryadlanmoqda": ["Идёт зарядка", "Charging"], "Toshkent bo'ylab stansiyalar": ["Станции по Ташкенту", "Stations across Tashkent"], "Yuklanmoqda…": ["Загрузка…", "Loading…"], "⚡ Joylashuv va operatorlar — 2GIS (2026-yil oktabr). Narxlar: 1900–2850 so'm/kWh.": ["⚡ Расположение и операторы — 2GIS (октябрь 2026 г.). Цены: 1900–2850 сум/кВт·ч.", "⚡ Locations and operators — 2GIS (October 2026). Prices: 1,900–2,850 UZS/kWh."], "Aqlli tavsiya (AHP–TOPSIS)": ["Умная рекомендация (AHP–TOPSIS)", "Smart recommendation (AHP–TOPSIS)"], "Telegram bot:": ["Telegram-бот:", "Telegram bot:"], "Manzil yoki nom bo'yicha qidirish…": ["Поиск по адресу или названию…", "Search by address or name…"], "Barchasi": ["Все", "All"], "Navbat kam": ["Короткая очередь", "Short queue"], "Navbat bor": ["Есть очередь", "Queue"], "Ishlamayapti": ["Не работает", "Out of service"], "Tezkor (DC)": ["Быстрые (DC)", "Fast (DC)"], "★ Sevimli": ["★ Избранное", "★ Favourites"], "⚡ Tavsiya TOP-5": ["⚡ Рекомендация ТОП-5", "⚡ Top 5 picks"], "Saralash:": ["Сортировка:", "Sort by:"], "Masofa bo'yicha": ["По расстоянию", "Distance"], "Narx bo'yicha": ["По цене", "Price"], "Quvvat bo'yicha": ["По мощности", "Power"], "Kutish vaqti bo'yicha": ["По времени ожидания", "Waiting time"], "Xarita": ["Карта", "Map"], "Ro'yxat": ["Список", "List"], "Yopish": ["Закрыть", "Close"], "kW": ["кВт", "kW"], "km": ["км", "km"], "so'm": ["сум", "UZS"], "daq": ["мин", "min"], "kWh": ["кВт·ч", "kWh"], "M/M/c navbat modeli bo'yicha": ["По модели очереди M/M/c", "Based on the M/M/c queueing model"], "Portlar:": ["Порты:", "Ports:"], "Ba'zi qiymatlar taxminiy": ["Некоторые значения приблизительные", "Some values are estimates"], "Batafsil": ["Подробнее", "Details"], "Sevimlilarga qo'shish": ["Добавить в избранное", "Add to favourites"], "Hech narsa topilmadi": ["Ничего не найдено", "Nothing found"], "Mening joylashuvim (suring)": ["Моё местоположение (перетащите)", "My location (drag to move)"], "kW quvvat": ["кВт мощность", "kW power"], "km uzoqlikda": ["км до станции", "km away"], "daq kutish": ["мин ожидания", "min wait"], "Navbat (M/M/c modeli)": ["Очередь (модель M/M/c)", "Queue (M/M/c model)"], "Konnektor": ["Разъём", "Connector"], "Narx": ["Цена", "Price"], "Portlar": ["Порты", "Ports"], "Energiya manbai": ["Источник энергии", "Energy source"], "Manba": ["Источник", "Source"], "Taxminiy qiymatlar": ["Приблизительные значения", "Estimated values"], "quvvat": ["мощность", "power"], "narx": ["цена", "price"], "ulagich": ["разъём", "connector"], "portlar soni": ["число портов", "number of ports"], "⚠ Tig'iz vaqt": ["⚠ Час пик", "⚠ Peak hours"], "Zaryadlash (simulyatsiya)": ["Зарядка (симуляция)", "Charge (simulation)"], "Band qilish": ["Забронировать", "Book"], "Yo'nalishni ochish (navigatsiya)": ["Проложить маршрут (навигация)", "Open directions (navigation)"], "Sharhlar": ["Отзывы", "Reviews"], "+ Sharh qoldirish": ["+ Оставить отзыв", "+ Add a review"], "Quyosh + Tarmoq": ["Солнце + сеть", "Solar + grid"], "Elektr tarmog'i": ["Электросеть", "Power grid"], "Hisobga kirish": ["Вход в аккаунт", "Sign in"], "Zaryadlash va band qilish uchun kiring": ["Войдите, чтобы заряжаться и бронировать", "Sign in to charge and book"], "Ism": ["Имя", "Name"], "Ismingiz": ["Ваше имя", "Your name"], "Telefon raqami": ["Номер телефона", "Phone number"], "Avtomobil modeli": ["Модель автомобиля", "Car model"], "Boshqa": ["Другая", "Other"], "Mehmon": ["Гость", "Guest"], "Port band qilish": ["Бронирование порта", "Book a port"], "Vaqtni tanlang": ["Выберите время", "Choose a time"], "Hozir": ["Сейчас", "Now"], "30 daqiqadan so'ng": ["Через 30 минут", "In 30 minutes"], "1 soatdan so'ng": ["Через 1 час", "In 1 hour"], "2 soatdan so'ng": ["Через 2 часа", "In 2 hours"], "Bugun 18:00": ["Сегодня в 18:00", "Today at 18:00"], "Taxminiy davomiylik": ["Примерная длительность", "Estimated duration"], "30 daqiqa": ["30 минут", "30 minutes"], "45 daqiqa": ["45 минут", "45 minutes"], "1 soat": ["1 час", "1 hour"], "Tasdiqlash": ["Подтвердить", "Confirm"], "Sharh qoldirish": ["Оставить отзыв", "Leave a review"], "Bahoyingiz": ["Ваша оценка", "Your rating"], "Fikringiz": ["Ваш отзыв", "Your comment"], "Tajribangiz haqida yozing…": ["Расскажите о своём опыте…", "Tell us about your experience…"], "Yuborish": ["Отправить", "Submit"], "Yaxshi stansiya.": ["Хорошая станция.", "Good station."], "Sharhingiz uchun rahmat!": ["Спасибо за отзыв!", "Thanks for your review!"], "Zaryadlash": ["Зарядка", "Charging"], "Joriy zaryad:": ["Текущий заряд:", "Current charge:"], "Qaysi darajagacha?": ["До какого уровня?", "Charge up to"], "80% (tavsiya etiladi)": ["80% (рекомендуется)", "80% (recommended)"], "To'lov usuli": ["Способ оплаты", "Payment method"], "Karta": ["Карта", "Card"], "Hamyon": ["Кошелёк", "Wallet"], "Zaryadlashni boshlash": ["Начать зарядку", "Start charging"], "Zaryadlanmoqda…": ["Идёт зарядка…", "Charging…"], "vaqt": ["время", "time"], "Zaryadlashni to'xtatish": ["Остановить зарядку", "Stop charging"], "Zaryadlash yakunlandi": ["Зарядка завершена", "Charging complete"], "Yakuniy zaryad": ["Итоговый заряд", "Final charge"], "Berilgan energiya": ["Отпущено энергии", "Energy delivered"], "Davomiylik": ["Длительность", "Duration"], "Tejalgan CO₂": ["Сэкономлено CO₂", "CO₂ saved"], "Jami to'lov": ["Итого к оплате", "Total"], "Yopish va to'lash": ["Закрыть и оплатить", "Close and pay"], "Hamyonda mablag' yetarli emas — to'ldiring": ["В кошельке недостаточно средств — пополните", "Not enough funds in the wallet — please top up"], "Boshqaruv paneli": ["Панель управления", "Dashboard"], "· namunaviy (demo) rejim": ["· демонстрационный режим", "· demo mode"], "Xush kelibsiz,": ["Добро пожаловать,", "Welcome,"], "— sizda": ["— активных станций:", "— active stations:"], "ta faol stansiya bor": ["", ""], "Yangi stansiya": ["Новая станция", "New station"], "Mening stansiyalarim": ["Мои станции", "My stations"], "Holat, narx (so'm/kWh) va bugungi daromad": ["Статус, цена (сум/кВт·ч) и доход за сегодня", "Status, price (UZS/kWh) and today's revenue"], "Haftalik daromad": ["Доход за неделю", "Weekly revenue"], "So'nggi 7 kun · ming so'm": ["Последние 7 дней · тыс. сум", "Last 7 days · thousand UZS"], "Stansiyalar": ["Станции", "Stations"], "Bugungi daromad (so'm)": ["Доход за сегодня (сум)", "Today's revenue (UZS)"], "Bugungi sessiyalar": ["Сессии за сегодня", "Sessions today"], "bugun": ["сегодня", "today"], "Du": ["Пн", "Mon"], "Se": ["Вт", "Tue"], "Cho": ["Ср", "Wed"], "Pa": ["Чт", "Thu"], "Ju": ["Пт", "Fri"], "Sha": ["Сб", "Sat"], "Ya": ["Вс", "Sun"], "Yangi stansiya qo'shish": ["Добавить новую станцию", "Add a new station"], "Tarmoqqa yangi zaryadlash nuqtasi": ["Новая точка зарядки в сети", "A new charging point in the network"], "Nomi": ["Название", "Name"], "masalan, Yangi Hayot Plaza": ["например, Yangi Hayot Plaza", "e.g. Yangi Hayot Plaza"], "Manzil": ["Адрес", "Address"], "Tuman, ko'cha": ["Район, улица", "District, street"], "Quvvat (kW)": ["Мощность (кВт)", "Power (kW)"], "Narx (so'm/kWh)": ["Цена (сум/кВт·ч)", "Price (UZS/kWh)"], "Portlar soni": ["Число портов", "Number of ports"], "Qo'shish": ["Добавить", "Add"], "Mening tarmog'im": ["Моя сеть", "My network"], "Toshkent": ["Ташкент", "Tashkent"], "Yangi": ["Новая", "New"], "Hamyonni to'ldirish": ["Пополнить кошелёк", "Top up wallet"], "Joriy balans:": ["Текущий баланс:", "Current balance:"], "Summa": ["Сумма", "Amount"], "To'lov tizimi": ["Платёжная система", "Payment system"], "Eslatma: bu demo oqim. Haqiqiy Click/Payme uchun merchant kalitlari va server callback (webhook) kerak.": ["Примечание: это демонстрационный сценарий. Для настоящих Click/Payme нужны ключи мерчанта и серверный callback (webhook).", "Note: this is a demo flow. Real Click/Payme payments need merchant keys and a server callback (webhook)."], "To'ldirish": ["Пополнить", "Top up"], "Energiya ta'minoti va tarmoq": ["Энергоснабжение и сеть", "Energy supply and grid"], "Stansiyalaringizning elektr manbai va tarmoq holati": ["Источник питания ваших станций и состояние сети", "Power source of your stations and grid status"], "Tarmoq yuklamasi": ["Нагрузка на сеть", "Grid load"], "Qayta tiklanuvchi": ["Возобновляемая", "Renewable"], "Bugun berilgan": ["Отпущено сегодня", "Delivered today"], "kWh energiya": ["кВт·ч энергии", "kWh of energy"], "Tig'iz vaqt rejimi": ["Режим часа пик", "Peak-hours mode"], "Tezkor stansiyalar 60 kW gacha cheklangan (tarmoqni himoya qilish)": ["Быстрые станции ограничены до 60 кВт (защита сети)", "Fast stations limited to 60 kW (grid protection)"], "Tarmoq barqaror — to'liq quvvat": ["Сеть стабильна — полная мощность", "Grid stable — full power"], "Tig'iz vaqt: tezkor stansiyalar cheklandi": ["Час пик: быстрые станции ограничены", "Peak hours: fast stations limited"], "Tig'iz vaqt rejimi o'chirildi": ["Режим часа пик выключен", "Peak-hours mode turned off"], "Aqlli tavsiya": ["Умная рекомендация", "Smart recommendation"], "AHP og'irliklari + TOPSIS reytingi · 4 mezon: SM, KV, ZV, N": ["Веса AHP + рейтинг TOPSIS · 4 критерия: SM, KV, ZV, N", "AHP weights + TOPSIS ranking · 4 criteria: SM, KV, ZV, N"], "Elektromobil": ["Электромобиль", "Electric vehicle"], "Maks. DC quvvat, kW": ["Макс. мощность DC, кВт", "Max DC power, kW"], "Maqsad": ["Цель", "Target"], "Mezonlarni juftma-juft taqqoslash (Saaty shkalasi)": ["Попарное сравнение критериев (шкала Саати)", "Pairwise comparison of criteria (Saaty scale)"], "Safar masofasi": ["Расстояние поездки", "Trip distance"], "Kutish vaqti": ["Время ожидания", "Waiting time"], "Zaryadlash vaqti": ["Время зарядки", "Charging time"], "Teng": ["Равны", "Equal"], "— izchil emas, qayta baholang": ["— оценки несогласованны, пересмотрите", "— inconsistent, please revise"], "Hisoblash": ["Рассчитать", "Calculate"], "IK > 0,1 — baholarni qayta ko'rib chiqing": ["ОС > 0,1 — пересмотрите оценки", "CR > 0.1 — please revise the judgements"], "Eng mos stansiyalar": ["Наиболее подходящие станции", "Best-matching stations"], "— ideal yechimga yaqinlik koeffitsienti. Masofa yo'l egriligi koeffitsienti 1,3 bilan, kutish vaqti M/M/c modeli, zaryadlash vaqti (1.3) formula (η = 0,92) bo'yicha hisoblangan.": ["— коэффициент близости к идеальному решению. Расстояние рассчитано с коэффициентом извилистости дороги 1,3, время ожидания — по модели M/M/c, время зарядки — по формуле (1.3) (η = 0,92).", "— closeness coefficient to the ideal solution. Distance uses a road-detour factor of 1.3, waiting time the M/M/c model, charging time formula (1.3) (η = 0.92)."], "Xaritada ko'rsatish": ["Показать на карте", "Show on map"], "Sezgirlik tahlili": ["Анализ чувствительности", "Sensitivity analysis"], "Aqlli tavsiya · TOP-5": ["Умная рекомендация · ТОП-5", "Smart recommendation · Top 5"], "Tozalash ×": ["Сбросить ×", "Clear ×"], "Joylashuv o'zgardi — tavsiyani qayta hisoblang": ["Местоположение изменилось — пересчитайте рекомендацию", "Location changed — recalculate the recommendation"], "Tanlangan mezon vazni 0 dan 1 gacha o'zgartiriladi, qolgan vaznlar o'zaro nisbatini saqlagan holda qayta me'yorlanadi. Grafikda joriy TOP-5 stansiyaning C": ["Вес выбранного критерия изменяется от 0 до 1, остальные веса перенормируются с сохранением их соотношения. На графике показано значение C", "The weight of the selected criterion varies from 0 to 1 while the other weights are renormalised, keeping their ratios. The chart shows C"], "qiymati ko'rsatilgan.": ["для текущих ТОП-5 станций.", "for the current top 5 stations."], "Mezon": ["Критерий", "Criterion"], "Joriy vazn": ["Текущий вес", "Current weight"], "Yetakchi o'zgarmaydigan oraliq": ["Интервал, в котором лидер не меняется", "Range in which the leader holds"], "Chegaradan keyingi yetakchi": ["Лидер за границей интервала", "Leader beyond the range"], "Joriy yetakchi:": ["Текущий лидер:", "Current leader:"], "⬇ Sezgirlik tahlili jadvali (CSV)": ["⬇ Таблица анализа чувствительности (CSV)", "⬇ Sensitivity analysis table (CSV)"], "ZaryadGo — AHP–TOPSIS reytingi": ["ZaryadGo — рейтинг AHP–TOPSIS", "ZaryadGo — AHP–TOPSIS ranking"], "ZaryadGo — sezgirlik tahlili (TOPSIS C_i ning mezon vazniga bog'liqligi)": ["ZaryadGo — анализ чувствительности (зависимость C_i TOPSIS от веса критерия)", "ZaryadGo — sensitivity analysis (TOPSIS C_i versus criterion weight)"], "Sana": ["Дата", "Date"], "Batareya sig'imi, kWh": ["Ёмкость батареи, кВт·ч", "Battery capacity, kWh"], "Joriy zaryad, %": ["Текущий заряд, %", "Current charge, %"], "Maqsad, %": ["Цель, %", "Target, %"], "Joylashuv (kenglik, uzunlik)": ["Местоположение (широта, долгота)", "Location (latitude, longitude)"], "Mezon vaznlari (AHP)": ["Веса критериев (AHP)", "Criteria weights (AHP)"], "IK": ["ОС", "CR"], "O'rin": ["Место", "Rank"], "Stansiya": ["Станция", "Station"], "Operator": ["Оператор", "Operator"], "Tuman": ["Район", "District"], "Quvvat, kW": ["Мощность, кВт", "Power, kW"], "SM, km": ["SM, км", "SM, km"], "KV, daq": ["KV, мин", "KV, min"], "ZV, daq": ["ZV, мин", "ZV, min"], "N, so'm": ["N, сум", "N, UZS"], "Yetakchi (1-o'rin) o'zgarmaydigan vazn oralig'i": ["Интервал веса, в котором лидер (1-е место) не меняется", "Weight range in which the leader (1st place) holds"], "Quyi chegara": ["Нижняя граница", "Lower bound"], "Yuqori chegara": ["Верхняя граница", "Upper bound"], "Quyi chegaradan keyingi yetakchi": ["Лидер ниже нижней границы", "Leader below the lower bound"], "Yuqori chegaradan keyingi yetakchi": ["Лидер выше верхней границы", "Leader above the upper bound"], "Yetakchi": ["Лидер", "Leader"]};
   const DIST={"Mirobod": ["Мирабадский", "Mirobod"], "Mirzo Ulug‘bek": ["Мирзо-Улугбекский", "Mirzo Ulugbek"], "Shayxontohur": ["Шайхантахурский", "Shaykhontohur"], "Yashnobod": ["Яшнабадский", "Yashnobod"], "Chilonzor": ["Чиланзарский", "Chilonzor"], "Yakkasaroy": ["Яккасарайский", "Yakkasaroy"], "Yunusobod": ["Юнусабадский", "Yunusobod"], "Olmazor": ["Алмазарский", "Olmazor"], "Sergeli": ["Сергелийский", "Sergeli"], "Uchtepa": ["Учтепинский", "Uchtepa"], "Bektemir": ["Бектемирский", "Bektemir"], "Yangihayot": ["Янгихаётский", "Yangihayot"]};
   const TITLE={uz:"ZaryadGo — aqlli EV zaryadlash platformasi",ru:"ZaryadGo — умная платформа зарядки электромобилей",en:"ZaryadGo — smart EV charging platform"};
   let lang='uz';const miss=new Set();
@@ -506,12 +543,15 @@ const I18N=(()=>{
     ?s.replace(/so'm/g,'сум').replace(/\bMWh\b/g,'МВт·ч').replace(/\bkWh\b/g,'кВт·ч').replace(/\bkW\b/g,'кВт').replace(/\bkm\b/g,'км').replace(/\bdaq\b/g,'мин').replace(/\bkg\b/g,'кг')
     :s.replace(/so'm/g,'UZS').replace(/\bdaq\b/g,'min');
   const PATS=[
+    [/^(\d+) ta stansiya · 2GIS ochiq katalogi, 2026-yil oktabr$/,m=>stn(m[1])+pick(' · открытый каталог 2GIS, октябрь 2026 г.',' · 2GIS open catalogue, October 2026')],
     [/^(\d+) ta stansiya · siz tanlagan tartibda$/,m=>stn(m[1])+pick(' · в выбранном порядке',' · in your chosen order')],
     [/^(\d+) ta stansiya · AHP–TOPSIS reytingi bo'yicha$/,m=>stn(m[1])+pick(' · по рейтингу AHP–TOPSIS',' · ranked by AHP–TOPSIS')],
     [/^Toshkent · (\d+) stansiya$/,m=>pick('Ташкент · ','Tashkent · ')+stn(m[1])],
     [/^(\d+) ta$/,m=>m[1]],
     [/^(.+) · (.+) tumani$/,m=>m[1]+' · '+dist(m[2])],
     [/^(.+) tumani$/,m=>dist(m[1])],
+    [/^≈ ([\d\s ]+) kWh$/,m=>'≈ '+m[1]+(lang==='ru'?' кВт·ч':' kWh')],
+    [/^≈ (\d+) ta elektromobil$/,m=>pick(`≈ ${m[1]} электромобилей`,`≈ ${m[1]} EVs`)],
     [/^~(\d+) daq · band bo'lish ehtimoli (\d+)%$/,m=>pick(`~${m[1]} мин · вероятность занятости ${m[2]}%`,`~${m[1]} min · ${m[2]}% chance of being busy`)],
     [/^(.+) — operator o'rtachasi$/,m=>m[1].split(', ').map(ex).join(', ')+pick(' — среднее по оператору',' — operator average')],
     [/^Quvvat (\d+) kW gacha cheklangan$/,m=>pick(`Мощность ограничена до ${m[1]} кВт`,`Power limited to ${m[1]} kW`)],
@@ -525,8 +565,8 @@ const I18N=(()=>{
     [/^⬇ To'liq reyting — (\d+) ta stansiya \(CSV\)$/,m=>pick(`⬇ Полный рейтинг — ${stn(m[1])} (CSV)`,`⬇ Full ranking — ${stn(m[1])} (CSV)`)],
     [/^Vaznlar: (.+)$/,m=>pick('Веса: ','Weights: ')+m[1]],
     [/^\|\s+λmax=([\d.]+), IK=$/,m=>`|\u00a0 λmax=${m[1]}, ${pick('ОС','CR')}=`],
-    [/^(Safar masofasi|Kutish vaqti|Zaryadlash vaqti|Narx) \((SM|KV|ZV|N)\)$/,m=>`${ex(m[1])} (${m[2]})`],
-    [/^(Safar masofasi|Kutish vaqti|Zaryadlash vaqti|Narx) vazni, w$/,m=>pick(`Вес критерия «${ex(m[1])}», w`,`Weight of “${ex(m[1])}”, w`)],
+    [/^(Safar masofasi|Kutish vaqti|Zaryadlash vaqti|Narx|Quyosh ulushi) \((SM|KV|ZV|N|QE)\)$/,m=>`${ex(m[1])} (${m[2]})`],
+    [/^(Safar masofasi|Kutish vaqti|Zaryadlash vaqti|Narx|Quyosh ulushi) vazni, w$/,m=>pick(`Вес критерия «${ex(m[1])}», w`,`Weight of “${ex(m[1])}”, w`)],
     [/^joriy w = ([\d.]+)$/,m=>pick('текущий w = ','current w = ')+m[1]],
     [/^· yetakchi: (.+)$/,m=>pick('· лидер: ','· leader: ')+m[1]],
     [/^= ([\d.]+)\)\. Eng sezgir mezon —$/,m=>`= ${m[1]}). `+pick('Самый чувствительный критерий —','Most sensitive criterion —')],
@@ -537,7 +577,7 @@ const I18N=(()=>{
       m=>`= ${m[1]}). `+pick(`Лидер «${m[2]}» сохраняет 1-е место на всём интервале [0; 1] веса каждого критерия.`,`The leader “${m[2]}” keeps 1st place over the whole [0; 1] weight range of every criterion.`)],
     [/^Fayl yuklab olindi: (.+)$/,m=>pick('Файл скачан: ','File downloaded: ')+m[1]],
     [/^TOP (\d)$/,m=>pick('ТОП ','TOP ')+m[1]],
-    [/^(.+) \((SM|KV|ZV|N)\) vazni o'zgarganda C_i$/,m=>pick(`C_i при изменении веса критерия «${ex(m[1])}» (${m[2]})`,`C_i as the weight of “${ex(m[1])}” (${m[2]}) varies`)],
+    [/^(.+) \((SM|KV|ZV|N|QE)\) vazni o'zgarganda C_i$/,m=>pick(`C_i при изменении веса критерия «${ex(m[1])}» (${m[2]})`,`C_i as the weight of “${ex(m[1])}” (${m[2]}) varies`)],
     [/^Sezgirlik tahlili: (.+) vazniga bog'liq C_i$/,m=>pick(`Анализ чувствительности: C_i в зависимости от веса критерия «${ex(m[1])}»`,`Sensitivity analysis: C_i versus the weight of “${ex(m[1])}”`)],
   ];
   function one(k){
@@ -664,8 +704,31 @@ const STATIONS=[
   {"id": 146, "name": "Megawatt Energy — Shayxontohur 5", "op": "Megawatt Energy", "addr": "Shayxontohur tumani", "lat": 41.315001, "lng": 69.235069, "status": "busy", "power": 60, "type": "fast", "conn": "GB/T", "conns": ["GB/T"], "price": 2555, "nports": 2, "ports": "2 ta", "lam": 2.43, "mu": 1.84, "est": ["total_ports"], "gis": "70000001080084643", "mine": false, "today": 0, "rating": null, "reviews": [], "amen": []},
   {"id": 147, "name": "Megawatt Energy — Yunusobod 2", "op": "Megawatt Energy", "addr": "Yunusobod tumani", "lat": 41.333376, "lng": 69.287246, "status": "busy", "power": 200, "type": "fast", "conn": "GB/T", "conns": ["GB/T"], "price": 2777, "nports": 2, "ports": "2 ta", "lam": 4.56, "mu": 3.0, "est": ["total_ports"], "gis": "70000001080166535", "mine": false, "today": 0, "rating": null, "reviews": [], "amen": []}
 ];
-const STAT_LABEL={free:"Navbat kam",busy:"Navbat bor",off:"Ishlamayapti"};
-const STAT_CLS={free:"s-free",busy:"s-busy",off:"s-off"};
+// ===== Quyosh panelli stansiyalar (ochiq manbalar bilan tasdiqlangan) =====
+// pv — stansiya yonidagi quyosh elektr stansiyasi quvvati (kW). approx — koordinata taxminiy.
+(()=>{
+  const fast=STATIONS.filter(s=>!s.demo&&s.type==='fast'),med=a=>{a=[...a].sort((x,y)=>x-y);return a[Math.floor(a.length/2)];};
+  STATIONS.push({id:900,name:"Yashil Energiya — Yangi Toshkent",op:"Yashil Energiya",addr:"Yangi Toshkent",
+    lat:41.302759,lng:69.478892,status:"free",power:480,type:"fast",conn:"Ma'lumot yo'q",conns:[],
+    price:med(STATIONS.filter(s=>!s.demo).map(s=>s.price)),nports:6,ports:"6 ta",
+    lam:med(fast.map(s=>s.lam)),mu:med(fast.map(s=>s.mu)),est:["price","connectors","queue"],estNote:"boshqa stansiyalar medianasi",
+    pv:200,pvSrc:"https://yashil-energiya.uz/en/news/a-fast-ev-charging-station-has-been-opened-in-new-tashkent",pvSrcName:"yashil-energiya.uz, 2025-yil may",
+    coordSrc:"https://yashil-energiya.uz/uz/chargingstation",
+    mine:false,today:0,rating:null,reviews:[],amen:[]});
+})();
+// Ilmiy namuna: QTEM milliy ITI quyosh asosidagi tezkor zaryadlash tizimi (2022). Faqat institut ichki foydalanishi uchun —
+// haydovchilarga tavsiya qilinmaydi, zaryadlash/band qilish o'chirilgan.
+STATIONS.push({id:901,research:true,name:"QTEM instituti — quyosh zaryadlash tizimi",
+  op:"Qayta tiklanuvchi energiya manbalari milliy ilmiy-tadqiqot instituti",addr:"Badamzor yo'li 1-tor ko'chasi, 2B, Yunusobod tumani",
+  lat:41.328185,lng:69.292506,status:"research",type:"research",power:null,pv:19.7,inverter:20,battery:38.4,yearKwh:32000,yearEv:950,since:2022,
+  conn:"—",conns:[],price:0,nports:0,ports:"—",geo2gis:"70030076171683126",
+  pvSrc:"https://www.uznews.uz/ru/news/58514",pvSrcName:"UzNews, 2022-yil sentyabr",
+  mine:false,today:0,rating:null,reviews:[],amen:[]});
+STATIONS.forEach(s=>{if(s.pv==null)s.pv=0;});
+// QE — stansiyadagi quyosh quvvati ulushi, % (panel quvvati / zaryadlash quvvati)
+function solarShare(s){return s.pv>0&&s.power?Math.min(100,s.pv/s.power*100):0;}
+const STAT_LABEL={free:"Navbat kam",busy:"Navbat bor",off:"Ishlamayapti",research:"Ilmiy namuna"};
+const STAT_CLS={free:"s-free",busy:"s-busy",off:"s-off",research:"s-lab"};
 let nextId=1000;
 
 // ===== Energiya ta'minoti ma'lumotlari (har bir stansiyaga) =====
@@ -719,7 +782,9 @@ const markers={};
 let rankOf={};   // Aqlli tavsiya natijasi: stansiya id -> o'rin (1..5)
 function iconFor(s){const r=rankOf[s.id];
   if(r){const z=r===1?44:36;return L.divIcon({className:'',html:`<div class="mk rk ${r===1?'rk1':''}"><span>${r}</span></div>`,iconSize:[z,z],iconAnchor:[z/2,z],popupAnchor:[0,-z+2]});}
+  if(s.pv>0)return L.divIcon({className:'',html:`<div class="mk sun ${s.approx?'approx':''} ${s.research?'lab':''}">${sunSVG}</div>`,iconSize:[42,42],iconAnchor:[21,42],popupAnchor:[0,-40]});
   return L.divIcon({className:'',html:`<div class="mk ${s.status}">${boltSVG}</div>`,iconSize:[38,38],iconAnchor:[19,38],popupAnchor:[0,-36]});}
+const sunSVG='<svg viewBox="0 0 24 24" fill="none" stroke="#0a0f0d" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="#0a0f0d"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
 function makeMarker(s){
   const m=L.marker([s.lat,s.lng],{icon:iconFor(s)}).addTo(map);
   m.on('click',()=>openDrawer(s.id));
@@ -770,7 +835,7 @@ function mmc(lam,mu,c){const rho=lam/mu,a=rho/c;if(a>=1)return{Pw:1,Tw:240,a};
   let s0=0;for(let n=0;n<c;n++)s0+=rho**n/fact(n);const tail=rho**c/(fact(c)*(1-a));const Pw=tail/(s0+tail);
   return{Pw,Tw:Pw/(mu*c*(1-a))*60,a};}
 function waitMin(s){return (s.lam&&s.mu)?mmc(s.lam,s.mu,s.nports).Tw:0;}
-const EST={power_kw:'quvvat',price:'narx',connectors:'ulagich',total_ports:'portlar soni'};
+const EST={power_kw:'quvvat',price:'narx',connectors:'ulagich',total_ports:'portlar soni',location:'joylashuv',queue:'navbat ko\'rsatkichlari'};
 
 // ================= VIEW SWITCH =================
 const btns=document.querySelectorAll('.switcher button');
@@ -783,12 +848,14 @@ btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.classList.remove('active'));b.c
 const listEl=document.getElementById('list');
 function passes(s){
   if(s.demo)return false;
+  if(s.research&&!(activeFilter==='solar'||query))return false;   // ilmiy namuna faqat ☀ filtri va qidiruvda
   if(query&&!(s.name.toLowerCase().includes(query)||s.addr.toLowerCase().includes(query)))return false;
   if(activeFilter==='free')return waitMin(s)<12;
   if(activeFilter==='fast')return s.type==='fast';
   if(activeFilter==='ccs')return (s.conns||[s.conn]).includes('CCS2');
   if(activeFilter==='gbt')return (s.conns||[s.conn]).includes('GB/T');
   if(activeFilter==='fav')return favs.has(s.id);
+  if(activeFilter==='solar')return s.pv>0;
   if(activeFilter==='rank')return !!rankOf[s.id];
   return true;
 }
@@ -796,17 +863,33 @@ function sortFn(a,b){
   if(activeFilter==='rank')return rankOf[a.id]-rankOf[b.id];
   if(sortBy==='dist')return dist(a)-dist(b);
   if(sortBy==='price')return a.price-b.price;
-  if(sortBy==='power')return b.power-a.power;
+  if(sortBy==='power')return (b.power||0)-(a.power||0);
   if(sortBy==='wait')return waitMin(a)-waitMin(b);
 }
 const starSVG='<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5 4.8 1.3 7L12 17.8 5.4 21l1.3-7-5-4.8 7-.8z"/></svg>';
+function labCard(s){return `
+    <div class="card lab ${s.id===selId?'sel':''}" data-id="${s.id}">
+      <div class="card-top">
+        <div><div class="card-name"><span class="sunbadge">☀</span>${s.name}</div><div class="card-addr">${s.addr}</div></div>
+        <div class="status s-lab">Ilmiy namuna</div>
+      </div>
+      <div class="meta">
+        <div class="tag dist"><b>${dist(s).toFixed(1)}</b> km</div>
+        <div class="tag">☀ <b>${s.pv}</b> kW</div>
+        <div class="tag">🔋 <b>${s.battery}</b> kWh</div>
+      </div>
+      <div class="card-foot">
+        <div class="ports" style="color:var(--amber)">Faqat institut ichki foydalanishi uchun</div>
+        <button class="go" data-go="${s.id}">Batafsil <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>`;}
 function renderList(){
   const items=STATIONS.filter(passes).sort(sortFn);
   document.getElementById('countTxt').textContent=activeFilter==='rank'?`${items.length} ta stansiya · AHP–TOPSIS reytingi bo'yicha`:`${items.length} ta stansiya · siz tanlagan tartibda`;
-  listEl.innerHTML=items.map(s=>`
+  listEl.innerHTML=items.map(s=>s.research?labCard(s):`
     <div class="card ${s.id===selId?'sel':''}" data-id="${s.id}">
       <div class="card-top">
-        <div><div class="card-name">${rankOf[s.id]?`<span class="rankbadge">TOP ${rankOf[s.id]}</span>`:''}${s.name}</div><div class="card-addr">${s.op||'—'} · ${s.addr}</div></div>
+        <div><div class="card-name">${rankOf[s.id]?`<span class="rankbadge">TOP ${rankOf[s.id]}</span>`:''}${s.pv>0?`<span class="sunbadge">☀ ${Math.round(solarShare(s))}%</span>`:''}${s.name}</div><div class="card-addr">${s.op||'—'} · ${s.addr}</div></div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
           <div class="status ${STAT_CLS[s.status]}">${STAT_LABEL[s.status]}</div>
           <button class="fav ${favs.has(s.id)?'on':''}" data-fav="${s.id}" aria-label="Sevimlilarga qo'shish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.5-1.5 3-3.4 3-5.5A4.5 4.5 0 0 0 12 6 4.5 4.5 0 0 0 2 8.5c0 2.1 1.5 4 3 5.5l7 7z"/></svg></button>
@@ -834,6 +917,31 @@ document.getElementById('sortSel').onchange=e=>{sortBy=e.target.value;renderList
 
 // ================= DRAWER =================
 const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
+function openLabDrawer(s){
+  drawer.innerHTML=`
+    <div class="dr-hero">
+      <button class="dr-close" id="drClose" aria-label="Yopish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <div><h2>${s.name}</h2><div class="dr-addr">${s.addr}</div></div>
+    </div>
+    <div class="dr-body">
+      <div class="lab-note">Ilmiy namuna — faqat institut ichki foydalanishi uchun. Haydovchilar uchun ochiq emas va Aqlli tavsiyaga kiritilmaydi.</div>
+      <div class="dr-stats">
+        <div class="ds"><div class="v" style="color:var(--sun)">${s.pv}</div><div class="l">kW quyosh panellari</div></div>
+        <div class="ds"><div class="v">${s.inverter}</div><div class="l">kW inverter</div></div>
+        <div class="ds"><div class="v" style="color:var(--teal)">${s.battery}</div><div class="l">kWh akkumulyator</div></div>
+      </div>
+      <div class="dr-row"><span>Tashkilot</span><b>${s.op}</b></div>
+      <div class="dr-row"><span>Energiya manbai</span><b style="color:var(--sun)">☀ Quyosh + litiy-ion akkumulyator</b></div>
+      <div class="dr-row"><span>Yillik ishlab chiqarish</span><b>≈ ${s.yearKwh.toLocaleString('ru')} kWh</b></div>
+      <div class="dr-row"><span>Yiliga zaryadlash imkoniyati</span><b>≈ ${s.yearEv} ta elektromobil</b></div>
+      <div class="dr-row"><span>Ishga tushirilgan</span><b>${s.since}</b></div>
+      <div class="dr-row"><span>Masofa</span><b>${dist(s).toFixed(1)} km</b></div>
+      <div class="dr-row"><span>Manba</span><b><a href="${s.pvSrc}" target="_blank" rel="noopener" style="color:var(--teal)">${s.pvSrcName}</a></b></div>
+      <div class="dr-row"><span>Joylashuv manbai</span><b><a href="https://2gis.uz/tashkent/geo/${s.geo2gis}" target="_blank" rel="noopener" style="color:var(--teal)">2GIS</a></b></div>
+    </div>`;
+  drawer.classList.add('show');scrim.classList.add('show');
+  document.getElementById('drClose').onclick=closeDrawer;
+}
 function closeDrawer(){drawer.classList.remove('show');scrim.classList.remove('show');}
 scrim.onclick=closeDrawer;
 function starsRow(n){let s='';for(let i=1;i<=5;i++)s+=`<svg viewBox="0 0 24 24" style="${i<=n?'':'opacity:.25'}"><path d="M12 2l3 6.5 7 .8-5 4.8 1.3 7L12 17.8 5.4 21l1.3-7-5-4.8 7-.8z"/></svg>`;return `<div class="stars">${s}</div>`;}
@@ -841,6 +949,7 @@ function openDrawer(id){
   selId=id;renderList();
   const s=STATIONS.find(x=>x.id===id);
   focusMap(s.lat,s.lng);
+  if(s.research){openLabDrawer(s);return;}
   const canCharge=s.status!=='off';
   drawer.innerHTML=`
     <div class="dr-hero">
@@ -858,9 +967,15 @@ function openDrawer(id){
       <div class="dr-row"><span>Narx</span><b style="color:var(--lime)">${s.price.toLocaleString('ru')} so'm / kWh</b></div>
       
       <div class="dr-row"><span>Portlar</span><b>${s.ports}</b></div>
-      ${s.src?`<div class="dr-row"><span>Energiya manbai</span><b>${s.src}</b></div>`:''}
+      ${s.pv>0?`<div class="dr-row"><span>Energiya manbai</span><b style="color:var(--sun)">☀ Quyosh + tarmoq</b></div>
+        <div class="dr-row"><span>Quyosh elektr stansiyasi</span><b>${s.pv} kW</b></div>
+        <div class="dr-row"><span>Quyosh ulushi (QE)</span><b style="color:var(--sun)">${Math.round(solarShare(s))}%</b></div>`
+        :s.src?`<div class="dr-row"><span>Energiya manbai</span><b>${s.src}</b></div>`:''}
+      ${s.approx?`<div class="dr-row"><span>Joylashuv</span><b style="color:var(--amber)">Taxminiy — aniq manzil tekshirilmoqda</b></div>`:''}
+      ${s.pvSrc?`<div class="dr-row"><span>Manba</span><b><a href="${s.pvSrc}" target="_blank" rel="noopener" style="color:var(--teal)">${s.pvSrcName}</a></b></div>`:''}
+      ${s.coordSrc?`<div class="dr-row"><span>Joylashuv manbai</span><b><a href="${s.coordSrc}" target="_blank" rel="noopener" style="color:var(--teal)">Yashil Energiya xaritasi</a></b></div>`:''}
       ${s.gis?`<div class="dr-row"><span>Manba</span><b><a href="https://2gis.uz/tashkent/firm/${s.gis}" target="_blank" rel="noopener" style="color:var(--teal)">2GIS</a></b></div>`:''}
-      ${s.est&&s.est.length?`<div class="dr-row"><span>Taxminiy qiymatlar</span><b style="color:var(--amber)">${s.est.map(e=>EST[e]||e).join(', ')} — operator o'rtachasi</b></div>`:''}
+      ${s.est&&s.est.length?`<div class="dr-row"><span>Taxminiy qiymatlar</span><b style="color:var(--amber)">${s.est.map(e=>EST[e]||e).join(', ')} — ${s.estNote||"operator o'rtachasi"}</b></div>`:''}
       ${peakMode&&s.type==='fast'?`<div class="dr-row"><span>⚠ Tig'iz vaqt</span><b style="color:var(--amber)">Quvvat ${availPower(s)} kW gacha cheklangan</b></div>`:''}
       ${s.amen.length?`<div class="dr-amen">${s.amen.map(a=>`<span class="amen">${a}</span>`).join('')}</div>`:''}
       <div class="dr-actions">
@@ -874,7 +989,9 @@ function openDrawer(id){
     </div>`;
   drawer.classList.add('show');scrim.classList.add('show');
   document.getElementById('drClose').onclick=closeDrawer;
-  document.getElementById('navBtn').onclick=()=>openExternal(`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}&travelmode=driving`);
+  document.getElementById('navBtn').onclick=()=>{
+    if(s.approx){toast("Joylashuv taxminiy — xaritada Yangi Toshkent ochiladi");openExternal(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.addr+', Toshkent')}`);return;}
+    openExternal(`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}&travelmode=driving`);};
   document.getElementById('bookBtn').onclick=()=>requireLogin(()=>openBooking(s));
   const cb=document.getElementById('chargeBtn');if(cb&&canCharge)cb.onclick=()=>requireLogin(()=>openCharge(s));
   document.getElementById('addRev').onclick=()=>requireLogin(()=>openReview(s));
@@ -1206,44 +1323,51 @@ const VEHICLES=[
   {name:"BYD Song Plus DM-i",c:26.6},{name:"BYD Yuan Up",c:45.1},{name:"BYD Chazor",c:18.3},{name:"BYD Song Pro DM-i",c:18.3},
   {name:"BYD Seagull",c:38.9},{name:"Zeekr 001",c:100},{name:"Volkswagen ID.6 Crozz",c:84.8},{name:"Leapmotor C11",c:78.5},
   {name:"Changan Deepal S07",c:80},{name:"Li Auto L7",c:52.3}];
-const CRIT=["SM","KV","ZV","N"];
-const CRIT_NAME={SM:"Safar masofasi",KV:"Kutish vaqti",ZV:"Zaryadlash vaqti",N:"Narx"};
-const PAIRS=[["SM","KV"],["SM","ZV"],["SM","N"],["KV","ZV"],["KV","N"],["ZV","N"]];
-let judg={"SM|KV":3,"SM|ZV":2,"SM|N":3,"KV|ZV":1,"KV|N":3,"ZV|N":2};   // standart baholar
+// Asl (dissertatsiya) modeli: 4 mezon. «Quyoshga ustuvorlik» yoqilganda 5-mezon QE qo'shiladi.
+const BASE_CRIT=["SM","KV","ZV","N"];
+let solarPriority=true;
+let CRIT=[],PAIRS=[];
+const CRIT_NAME={SM:"Safar masofasi",KV:"Kutish vaqti",ZV:"Zaryadlash vaqti",N:"Narx",QE:"Quyosh ulushi"};
+const BENEFIT=new Set(["QE"]);   // QE — foyda mezoni (katta qiymat yaxshi), qolganlari xarajat mezoni
+function setCrit(){CRIT=solarPriority?[...BASE_CRIT,"QE"]:[...BASE_CRIT];PAIRS=[];
+  CRIT.forEach((a,i)=>CRIT.slice(i+1).forEach(b=>PAIRS.push([a,b])));}
+setCrit();
+// standart baholar; QE: SM undan 2 marta muhim, KV va ZV teng, QE narxdan 2 marta muhim
+let judg={"SM|KV":3,"SM|ZV":2,"SM|N":3,"KV|ZV":1,"KV|N":3,"ZV|N":2,"SM|QE":2,"KV|QE":1,"ZV|QE":1,"N|QE":0.5};
+const RI={3:0.58,4:0.90,5:1.12};
 const SAATY=[9,8,7,6,5,4,3,2,1,1/2,1/3,1/4,1/5,1/6,1/7,1/8,1/9];
-function ahp(j){const n=4,A=CRIT.map(()=>CRIT.map(()=>1));
+function ahp(j){const n=CRIT.length,A=CRIT.map(()=>CRIT.map(()=>1));
   PAIRS.forEach(([a,b])=>{const v=j[a+'|'+b];A[CRIT.indexOf(a)][CRIT.indexOf(b)]=v;A[CRIT.indexOf(b)][CRIT.indexOf(a)]=1/v;});
-  const cs=[0,1,2,3].map(c=>A.reduce((t,r)=>t+r[c],0));
+  const cs=CRIT.map((_,c)=>A.reduce((t,r)=>t+r[c],0));
   const w=A.map(r=>r.reduce((t,v,c)=>t+v/cs[c],0)/n);
   const Aw=A.map(r=>r.reduce((t,v,c)=>t+v*w[c],0));
   const lam=Aw.reduce((t,v,i)=>t+v/w[i],0)/n, ci=(lam-n)/(n-1);
-  return {w:Object.fromEntries(CRIT.map((c,i)=>[c,w[i]])),lam,ci,cr:ci/0.90};}
+  return {w:Object.fromEntries(CRIT.map((c,i)=>[c,w[i]])),lam,ci,cr:ci/RI[n]};}
 function chargeMin(cbat,s1,s2,P){const eta=.92,lo=Math.max(0,Math.min(s2,80)-s1),hi=Math.max(0,s2-Math.max(s1,80));
   return (cbat*lo/(100*eta*P)+cbat*hi/(100*eta*P*.5))*60;}
 function topsis(rows,w){const nrm={};CRIT.forEach(c=>nrm[c]=Math.sqrt(rows.reduce((t,r)=>t+r[c]**2,0))||1);
   const V=rows.map(r=>Object.fromEntries(CRIT.map(c=>[c,w[c]*r[c]/nrm[c]])));
-  const best={},worst={};CRIT.forEach(c=>{const v=V.map(x=>x[c]);best[c]=Math.min(...v);worst[c]=Math.max(...v);});
+  const best={},worst={};CRIT.forEach(c=>{const v=V.map(x=>x[c]),hi=Math.max(...v),lo=Math.min(...v);
+    if(BENEFIT.has(c)){best[c]=hi;worst[c]=lo;}else{best[c]=lo;worst[c]=hi;}});
   return rows.map((r,i)=>{const sp=Math.sqrt(CRIT.reduce((t,c)=>t+(V[i][c]-best[c])**2,0)),sm=Math.sqrt(CRIT.reduce((t,c)=>t+(V[i][c]-worst[c])**2,0));
     return {...r,C:(sp+sm)?sm/(sp+sm):1};}).sort((a,b)=>b.C-a.C);}
 function saatyLabel(a,b,v){if(v===1)return "Teng";return v>1?`${a} ${v}`:`${b} ${Math.round(1/v)}`;}
 function openSmart(){
   const def=VEHICLES.find(v=>v.name===user.car)||VEHICLES[1];
   modalCard.innerHTML=`
-    <h3>Aqlli tavsiya</h3><div class="msub">AHP og'irliklari + TOPSIS reytingi · 4 mezon: SM, KV, ZV, N</div>
+    <h3>Aqlli tavsiya</h3><div class="msub" id="smSub"></div>
+    <label class="sun-toggle"><input type="checkbox" id="smSolar" ${solarPriority?'checked':''}><span class="st-box"></span>
+      <span class="st-txt"><b>☀ Quyosh stansiyalariga ustuvorlik</b><small>5-mezon QE — stansiyadagi quyosh quvvati ulushi. O'chirilsa, dissertatsiyadagi asl 4 mezonli model ishlaydi.</small></span></label>
     <div class="row2">
       <div class="field"><label>Elektromobil</label><select id="smCar">${VEHICLES.map(v=>`<option ${v.name===def.name?'selected':''} value="${v.c}">${v.name} (${v.c} kWh)</option>`).join('')}</select></div>
       <div class="field"><label>Maks. DC quvvat, kW</label><input id="smP" type="number" value="80"></div>
     </div>
+    <div class="field"><label>Maks. masofa (yo'l bo'yicha), km</label><input id="smR" type="number" min="1" value="${smartRadius}"></div>
     <div class="row2">
       <div class="field"><label>Joriy zaryad: <b id="smS1v" style="color:var(--lime)">${user.battery}%</b></label><input type="range" id="smS1" min="5" max="70" value="${user.battery}" style="width:100%"></div>
       <div class="field"><label>Maqsad</label><select id="smS2"><option value="80">80%</option><option value="90">90%</option><option value="100">100%</option></select></div>
     </div>
-    <div class="field"><label>Mezonlarni juftma-juft taqqoslash (Saaty shkalasi)</label>
-      ${PAIRS.map(([a,b])=>`<div class="pair">
-        <span>${CRIT_NAME[a]}</span>
-        <select data-pair="${a}|${b}">${SAATY.map(v=>`<option value="${v}" ${Math.abs(v-judg[a+'|'+b])<1e-9?'selected':''}>${saatyLabel(a,b,v)}</option>`).join('')}</select>
-        <span>${CRIT_NAME[b]}</span></div>`).join('')}
-    </div>
+    <div class="field"><label>Mezonlarni juftma-juft taqqoslash (Saaty shkalasi)</label><div id="smPairs"></div></div>
     <div id="smW" style="font-size:12.5px;color:var(--muted);margin:-4px 0 12px"></div>
     <button class="btn btn-primary" id="smGo" style="width:100%">Hisoblash</button>
     <div id="smRes" style="margin-top:14px"></div>`;
@@ -1252,22 +1376,35 @@ function openSmart(){
     CRIT.map(c=>`${c} <b style="color:var(--txt)">${r.w[c].toFixed(3)}</b>`).join(' · ')+
     ` &nbsp;|&nbsp; λmax=${r.lam.toFixed(3)}, IK=<b style="color:${r.cr<=.1?'var(--lime)':'var(--red)'}">${r.cr.toFixed(3)}</b>${r.cr<=.1?' ✓':' — izchil emas, qayta baholang'}`;return r;};
   showW();
-  modalCard.querySelectorAll('[data-pair]').forEach(sel=>sel.onchange=()=>{judg[sel.dataset.pair]=+sel.value;showW();});
+  const renderPairs=()=>{
+    document.getElementById('smSub').textContent=solarPriority?"AHP og'irliklari + TOPSIS reytingi · 5 mezon: SM, KV, ZV, N, QE":"AHP og'irliklari + TOPSIS reytingi · 4 mezon: SM, KV, ZV, N";
+    document.getElementById('smPairs').innerHTML=PAIRS.map(([a,b])=>`<div class="pair ${b==='QE'?'qe':''}">
+        <span>${CRIT_NAME[a]}</span>
+        <select data-pair="${a}|${b}">${SAATY.map(v=>`<option value="${v}" ${Math.abs(v-judg[a+'|'+b])<1e-9?'selected':''}>${saatyLabel(a,b,v)}</option>`).join('')}</select>
+        <span>${CRIT_NAME[b]}</span></div>`).join('');
+    modalCard.querySelectorAll('[data-pair]').forEach(sel=>sel.onchange=()=>{judg[sel.dataset.pair]=+sel.value;showW();});
+    showW();
+  };
+  renderPairs();
+  document.getElementById('smSolar').onchange=e=>{solarPriority=e.target.checked;setCrit();renderPairs();
+    document.getElementById('smRes').innerHTML='';smart=null;if(Object.keys(rankOf).length)clearRank();};
   document.getElementById('smS1').oninput=e=>{user.battery=+e.target.value;document.getElementById('smS1v').textContent=e.target.value+'%';};
   document.getElementById('smGo').onclick=()=>{
     const r=showW();if(r.cr>0.1){toast("IK > 0,1 — baholarni qayta ko'rib chiqing");return;}
     const cbat=+document.getElementById('smCar').value,pv=+document.getElementById('smP').value||60;
     const s1=+document.getElementById('smS1').value,s2=+document.getElementById('smS2').value;
-    const rows=STATIONS.filter(s=>!s.demo&&s.status!=='off'&&s.type==='fast').map(s=>({s,
-      SM:dist(s)*1.3, KV:waitMin(s), ZV:chargeMin(cbat,s1,s2,Math.min(s.power,pv)), N:cbat*(s2-s1)/100/.92*s.price}));
+    smartRadius=Math.max(1,+document.getElementById('smR').value||20);
+    const rows=STATIONS.filter(s=>!s.demo&&s.status!=='off'&&s.type==='fast'&&dist(s)*1.3<=smartRadius).map(s=>({s,
+      SM:dist(s)*1.3, KV:waitMin(s), ZV:chargeMin(cbat,s1,s2,Math.min(s.power,pv)), N:cbat*(s2-s1)/100/.92*s.price, QE:solarShare(s)}));
+    if(rows.length<2){document.getElementById('smRes').innerHTML='';smart=null;toast("Bu masofada stansiya kam — maksimal masofani oshiring");return;}
     const all=topsis(rows,r.w),res=all.slice(0,5);
     const carSel=document.getElementById('smCar');
-    smart={rows,all,w:r.w,lam:r.lam,cr:r.cr,car:VEHICLES[carSel.selectedIndex].name,cbat,pv,s1,s2,lat:me.lat,lng:me.lng};
+    smart={crit:[...CRIT],radius:smartRadius,rows,all,w:r.w,lam:r.lam,cr:r.cr,car:VEHICLES[carSel.selectedIndex].name,cbat,pv,s1,s2,lat:me.lat,lng:me.lng};
     document.getElementById('smRes').innerHTML=`<div class="sec-title" style="margin:0 0 8px">Eng mos stansiyalar</div>`+res.map((x,i)=>`
       <div class="st-row" data-sm="${x.s.id}" style="cursor:pointer">
         <div style="width:26px;font-weight:800;color:${i?'var(--muted)':'var(--lime)'}">${i+1}</div>
-        <div class="st-info"><div class="n">${x.s.name}</div>
-          <div class="a">📏 ${x.SM.toFixed(1)} km · ⏳ ${x.KV.toFixed(0)} daq · 🔋 ${x.ZV.toFixed(0)} daq · 💰 ${Math.round(x.N).toLocaleString('ru')} so'm</div></div>
+        <div class="st-info"><div class="n">${x.s.pv>0?'<span class="sunbadge">☀</span>':''}${x.s.name}</div>
+          <div class="a">📏 ${x.SM.toFixed(1)} km · ⏳ ${x.KV.toFixed(0)} daq · 🔋 ${x.ZV.toFixed(0)} daq · 💰 ${Math.round(x.N).toLocaleString('ru')} so'm${CRIT.includes('QE')&&x.QE>0?` · ☀ ${Math.round(x.QE)}%`:''}</div></div>
         <div class="st-rev"><div class="num">${x.C.toFixed(3)}</div><div class="lbl">C<sub>i</sub></div></div>
       </div>`).join('')+`<p style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4">C<sub>i</sub> — ideal yechimga yaqinlik koeffitsienti. Masofa yo'l egriligi koeffitsienti 1,3 bilan, kutish vaqti M/M/c modeli, zaryadlash vaqti (1.3) formula (η = 0,92) bo'yicha hisoblangan.</p>
       <div class="sm-actions">
@@ -1283,6 +1420,7 @@ function openSmart(){
   };
 }
 let smart=null;   // oxirgi hisob: {rows, all, w, ...}
+let smartRadius=20; // tavsiya faqat shu masofadagi stansiyalar orasidan tanlanadi
 
 // ---- Natijani xaritada ko'rsatish ----
 function refreshIcons(){STATIONS.forEach(s=>{const m=markers[s.id];if(m){m.setIcon(iconFor(s));m.setZIndexOffset(rankOf[s.id]?2000-rankOf[s.id]*100:0);}});}
@@ -1431,11 +1569,12 @@ function csvHead(title){return [[title],["Sana",stamp()],
   ["Elektromobil",smart.car,"Batareya sig'imi, kWh",smart.cbat],
   ["Maks. DC quvvat, kW",smart.pv,"Joriy zaryad, %",smart.s1,"Maqsad, %",smart.s2],
   ["Joylashuv (kenglik, uzunlik)",rnd(smart.lat,5),rnd(smart.lng,5)],
+  ["Maks. masofa, km",smart.radius],
   ["Mezon vaznlari (AHP)",...CRIT.flatMap(c=>[c,rnd(smart.w[c],4)])],
   ["λmax",rnd(smart.lam,4),"IK",rnd(smart.cr,4)],[]];}
 function rankCsvRows(){return [...csvHead("ZaryadGo — AHP–TOPSIS reytingi"),
-  ["O'rin","Stansiya","Operator","Tuman","Quvvat, kW","SM, km","KV, daq","ZV, daq","N, so'm","C_i"],
-  ...smart.all.map((x,i)=>[i+1,x.s.name,x.s.op||'',x.s.addr||'',x.s.power,rnd(x.SM,2),rnd(x.KV,1),rnd(x.ZV,1),Math.round(x.N),rnd(x.C,4)])];}
+  ["O'rin","Stansiya","Operator","Tuman","Quvvat, kW","SM, km","KV, daq","ZV, daq","N, so'm",...(smart.crit.includes('QE')?["QE, %"]:[]),"C_i"],
+  ...smart.all.map((x,i)=>[i+1,x.s.name,x.s.op||'',x.s.addr||'',x.s.power,rnd(x.SM,2),rnd(x.KV,1),rnd(x.ZV,1),Math.round(x.N),...(smart.crit.includes('QE')?[rnd(x.QE,1)]:[]),rnd(x.C,4)])];}
 function sensCsvRows(){
   const top=smart.all.slice(0,5),ids=top.map(x=>x.s.id),stab=smart.stab||(smart.stab=sensAll());
   const rows=[...csvHead("ZaryadGo — sezgirlik tahlili (TOPSIS C_i ning mezon vazniga bog'liqligi)"),
@@ -1449,6 +1588,26 @@ function sensCsvRows(){
 function exportRankCsv(){if(smart)downloadCsv(`zaryadgo-reyting-${stamp()}.csv`,rankCsvRows());}
 function exportSensCsv(){if(smart)downloadCsv(`zaryadgo-sezgirlik-${stamp()}.csv`,sensCsvRows());}
 document.getElementById('smartBtn').onclick=openSmart;
+
+// ================= MA'LUMOT MANBALARI =================
+function openSources(){
+  const n=STATIONS.filter(s=>!s.demo&&!s.research&&s.gis).length;
+  const item=(t,d,href,lt)=>`<div class="src-item"><b>${t}</b><p>${d}</p>${href?`<a href="${href}" target="_blank" rel="noopener">${lt}</a>`:''}</div>`;
+  modalCard.innerHTML=`<h3>Ma'lumot manbalari</h3>
+    <div class="msub">Platformadagi ma'lumotlar qayerdan olingani</div>
+    <div class="src-list">
+      ${item("Stansiyalar joylashuvi, operatorlari va narxlari",`${n} ta stansiya · 2GIS ochiq katalogi, 2026-yil oktabr`,"https://2gis.uz/tashkent","2gis.uz")}
+      ${item("Yangi Toshkent quyosh stansiyasi","Koordinata va holat — Yashil Energiya xaritasi; quyosh stansiyasi quvvati — Yashil Energiya yangiligi (2025-yil may)","https://yashil-energiya.uz/uz/chargingstation","yashil-energiya.uz")}
+      ${item("QTEM instituti quyosh zaryadlash tizimi","Tizim ko'rsatkichlari — institut ma'lumotlari va UzNews (2022-yil sentyabr)","https://www.uznews.uz/ru/news/58514","uznews.uz")}
+      ${item("Hisoblangan qiymatlar","Kutish vaqti — M/M/c navbat modeli; zaryadlash vaqti va narxi — dissertatsiyadagi (1.3) formula; masofa — yo'l egriligi koeffitsienti 1,3. Bular model natijasi, real vaqt ma'lumoti emas.","","")}
+    </div>
+    <div class="src-warn">Narx, holat va navbat haqiqiy holatdan farq qilishi mumkin. Stansiyaga borishdan oldin operator ilovasida tekshiring.</div>
+    <button class="btn btn-primary" id="srcOk" type="button" style="width:100%">Tushunarli</button>`;
+  modal.classList.add('show');
+  document.getElementById('srcOk').onclick=closeModal;
+}
+document.getElementById('srcLine').onclick=openSources;
+document.getElementById('srcWrap').onclick=openSources;
 
 // ================= ILOVA (PWA) VA TELEGRAM MINI APP =================
 const TGA={inTG:!!(window.TG_BOOT&&TG_BOOT.inTG),wa:null,mobile:false};
@@ -1536,7 +1695,7 @@ async function init(){
   await DB.load();
   updateWallet();
   if(WALLET_ON){document.getElementById('walletPill').style.display='';document.body.classList.add('wallet-on');}
-  document.getElementById('srcPill').textContent=`Toshkent · ${STATIONS.filter(s=>!s.demo).length} stansiya`;
+  document.getElementById('srcPill').textContent=`Toshkent · ${STATIONS.filter(s=>!s.demo&&!s.research).length} stansiya`;
   renderList();renderOwnerStats();renderOwnerStations();renderEnergyPanel();renderChart();
   runStartAction();
 }
